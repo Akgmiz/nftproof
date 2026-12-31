@@ -1,0 +1,52 @@
+=== nftproof verification run, 2026-12-31T11:21:43Z
+
+nftproof 0.1.6
+
+--- exit codes: pass, violation, crash
+secure policy exit=0
+vulnerable policy exit=1
+Traceback (most recent call last):
+  File "/workspace/nftproof/nftproof/cli.py", line 198, in main
+    return args.func(args)
+  File "/workspace/nftproof/nftproof/cli.py", line 40, in cmd_check
+    findings = check(rs, profile, timeout_ms=args.timeout)
+  File "/workspace/nftproof/nftproof/invariants.py", line 725, in check
+    return Checker(rs, profile, timeout_ms=timeout_ms).run()
+  File "<stdin>", line 6, in <lambda>
+  File "<stdin>", line 6, in <genexpr>
+RuntimeError: simulated internal failure
+internal error: RuntimeError: simulated internal failure
+this is a bug in nftproof, not a finding about the policy
+simulated crash exit= 3
+
+--- witness preference that cannot be satisfied still yields a witness
+INV-2 FAIL iif=eth0 oif=<none> ct=new tcp 169.255.0.0:1 -> 8.8.4.4:22 flags=none
+
+--- witnesses: producible and visible to the hook they name
+witnesses: 32, failing producibility or hook-visibility: 0
+
+--- kernel syntax check over the corpus
+corpus/secure/s1-home-router.nft                   result: valid
+corpus/secure/s2-it-ot-segmented.nft               result: valid
+corpus/secure/s3-dns-pinned.nft                    result: valid
+corpus/secure/s4-return-rule-scoped.nft            result: valid
+corpus/vulnerable/01-accept-all-output.nft         result: valid
+corpus/vulnerable/02-ct-state-laundering.nft       result: valid
+corpus/vulnerable/03-dns-egress-leak.nft           result: valid
+corpus/vulnerable/04-ot-exposed.nft                result: valid
+corpus/vulnerable/05-it-ot-flat.nft                result: valid
+corpus/vulnerable/06-invalid-accepted.nft          result: valid
+corpus/vulnerable/07-default-accept-input.nft      result: valid
+corpus/vulnerable/08-ssh-world.nft                 result: valid
+corpus/vulnerable/09-shadowed-drop.nft             result: valid
+corpus/vulnerable/10-no-return-path.nft            result: valid
+corpus/vulnerable/11-goto-past-the-guard.nft       result: valid
+corpus/vulnerable/12-return-rule-admits-new.nft    result: valid
+
+--- corpus totals
+files 16 rules 78 checks 176 counterexamples 32
+
+--- test suite
+
+summary: 4 fail, 7 pass
+differential: 1400 random packets compared, 0 disagreements

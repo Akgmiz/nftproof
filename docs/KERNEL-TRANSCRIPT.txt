@@ -1,0 +1,164 @@
++ id
+uid=1000(sandbox) gid=1000(sandbox) groups=1000(sandbox)
++ sudo -n true
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
++ true
++ BASE=/workspace/alpine-verify
++ APKS=/tmp/nftproof-apks
++ rm -rf /workspace/alpine-verify /tmp/nftproof-apks
++ mkdir -p /workspace/alpine-verify /tmp/nftproof-apks
++ cd /tmp/nftproof-apks
++ ALP=https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/musl-1.2.5-r4.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/libgcc-13.2.1_git20240309-r1.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/libmnl-1.0.5-r2.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/libnftnl-1.2.6-r0.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/jansson-2.14-r4.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/gmp-6.3.0-r1.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/libncursesw-6.4_p20240420-r2.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/readline-8.2.10-r0.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/busybox-1.36.1-r31.apk
++ for pkg in musl-1.2.5-r4 libgcc-13.2.1_git20240309-r1 libmnl-1.0.5-r2 libnftnl-1.2.6-r0 jansson-2.14-r4 gmp-6.3.0-r1 libncursesw-6.4_p20240420-r2 readline-8.2.10-r0 busybox-1.36.1-r31 nftables-1.0.9-r2
++ curl -sS -O https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/nftables-1.0.9-r2.apk
++ ls -l /tmp/nftproof-apks
+total 1876
+-rw-r--r-- 1 sandbox sandbox 504644 Dec 31 16:28 busybox-1.36.1-r31.apk
+-rw-r--r-- 1 sandbox sandbox 221233 Dec 31 16:28 gmp-6.3.0-r1.apk
+-rw-r--r-- 1 sandbox sandbox  24819 Dec 31 16:28 jansson-2.14-r4.apk
+-rw-r--r-- 1 sandbox sandbox  64048 Dec 31 16:28 libgcc-13.2.1_git20240309-r1.apk
+-rw-r--r-- 1 sandbox sandbox   8976 Dec 31 16:28 libmnl-1.0.5-r2.apk
+-rw-r--r-- 1 sandbox sandbox 158639 Dec 31 16:28 libncursesw-6.4_p20240420-r2.apk
+-rw-r--r-- 1 sandbox sandbox  67167 Dec 31 16:28 libnftnl-1.2.6-r0.apk
+-rw-r--r-- 1 sandbox sandbox 408411 Dec 31 16:28 musl-1.2.5-r4.apk
+-rw-r--r-- 1 sandbox sandbox 318756 Dec 31 16:28 nftables-1.0.9-r2.apk
+-rw-r--r-- 1 sandbox sandbox 120033 Dec 31 16:28 readline-8.2.10-r0.apk
++ cd /workspace/alpine-verify
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/busybox-1.36.1-r31.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/gmp-6.3.0-r1.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/jansson-2.14-r4.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/libgcc-13.2.1_git20240309-r1.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/libmnl-1.0.5-r2.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/libncursesw-6.4_p20240420-r2.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/libnftnl-1.2.6-r0.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/musl-1.2.5-r4.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/nftables-1.0.9-r2.apk
++ for f in "$APKS"/*.apk
++ tar xzf /tmp/nftproof-apks/readline-8.2.10-r0.apk
++ ls /workspace/alpine-verify /workspace/alpine-verify/usr/sbin /workspace/alpine-verify/bin
+/workspace/alpine-verify:
+bin
+etc
+lib
+sbin
+tmp
+usr
+var
+
+/workspace/alpine-verify/bin:
+busybox
+
+/workspace/alpine-verify/usr/sbin:
+nft
++ export LD_LIBRARY_PATH=/workspace/alpine-verify/lib:/workspace/alpine-verify/usr/lib
++ LD_LIBRARY_PATH=/workspace/alpine-verify/lib:/workspace/alpine-verify/usr/lib
++ NFT='/workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft'
++ BB='/workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/bin/busybox'
++ /workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft --version
+nftables v1.0.9 (Old Doc Yak #3)
++ cat
++ cat /tmp/nftproof-policy.nft
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iifname "eth0" tcp dport 22 counter accept
+    iifname "eth0" udp dport 53 counter accept
+    iifname "eth0" tcp dport 502 counter drop
+  }
+  chain output {
+    type filter hook output priority 0; policy accept;
+  }
+}
++ unshare -rn sh -c '/workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft -c -f /tmp/nftproof-policy.nft'
++ echo 'nft -c -f exit=0'
+nft -c -f exit=0
++ cat
++ unshare -rn sh -c '/workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft -c -f /tmp/nftproof-bad.nft'
+/tmp/nftproof-bad.nft:5:25-30: Error: syntax error, unexpected accept
+    this_is_not_a_match accept
+                        ^^^^^^
++ echo 'nft -c -f (bad) exit=1'
+nft -c -f (bad) exit=1
++ unshare -rn sh -c '/workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft -f /tmp/nftproof-policy.nft && /workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft list ruleset'
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		iifname "eth0" tcp dport 22 counter packets 0 bytes 0 accept
+		iifname "eth0" udp dport 53 counter packets 0 bytes 0 accept
+		iifname "eth0" tcp dport 502 counter packets 0 bytes 0 drop
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
++ cat
++ unshare -rn sh -c '/workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/bin/busybox ip link set lo name eth0 && /workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/bin/busybox ip link set eth0 up && /workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/bin/busybox ip addr show eth0 && /workspace/alpine-verify/lib/ld-musl-x86_64.so.1 /workspace/alpine-verify/usr/sbin/nft -f /tmp/nftproof-policy.nft && python3 /tmp/nftproof-probe.py'
+1: eth0: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host eth0
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+--- before any packet
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		iifname "eth0" tcp dport 22 counter packets 0 bytes 0 accept
+		iifname "eth0" udp dport 53 counter packets 0 bytes 0 accept
+		iifname "eth0" tcp dport 502 counter packets 0 bytes 0 drop
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
+--- after three packets
+table inet filter {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		iifname "eth0" tcp dport 22 counter packets 1 bytes 40 accept
+		iifname "eth0" udp dport 53 counter packets 1 bytes 28 accept
+		iifname "eth0" tcp dport 502 counter packets 1 bytes 40 drop
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+	}
+}
+
++ echo done
+done

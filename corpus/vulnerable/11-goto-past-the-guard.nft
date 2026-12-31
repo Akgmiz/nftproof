@@ -1,0 +1,19 @@
+# goto does not push a return position, so the rule after it is never reached
+# for WAN traffic. Written as a jump it would accept spoofed internal sources.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state invalid drop
+    iifname "eth0" goto wan_in
+    ip saddr 192.168.10.0/24 accept
+  }
+  chain wan_in {
+    tcp dport 22 accept
+    return
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

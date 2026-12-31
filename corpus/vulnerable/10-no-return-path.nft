@@ -1,0 +1,12 @@
+# Safe and broken: nothing gets in, but the replies to permitted outbound web
+# traffic are dropped, so the web traffic never works.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "eth1" tcp dport 22 accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    oifname "eth0" tcp dport 443 accept
+  }
+}

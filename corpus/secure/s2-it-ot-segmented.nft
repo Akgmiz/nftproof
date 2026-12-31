@@ -1,0 +1,23 @@
+# IT and OT are separate. One historian may poll one OPC-UA endpoint, and the
+# profile allowlists exactly that flow.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+  }
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iifname "eth1" oifname "eth2" ip saddr 192.168.10.20 ip daddr 192.168.50.10 tcp dport 4840 accept
+    iifname "eth1" oifname "eth0" ip saddr 192.168.10.0/24 tcp dport { 80, 443 } accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    oifname "eth0" tcp dport 443 accept
+    oifname "eth0" udp dport 53 ip daddr 192.168.10.53 accept
+  }
+}

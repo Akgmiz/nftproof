@@ -1,0 +1,11 @@
+# Inbound is tight. Outbound is wide open: the output chain accepts everything.
+# Any implant gets a free channel out, and DNS goes anywhere.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+  }
+  chain output {
+    type filter hook output priority 0; policy accept;
+  }
+}

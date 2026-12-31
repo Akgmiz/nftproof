@@ -1,0 +1,14 @@
+# DNS is allowed to any destination, so the host is an open resolver relay and
+# every internal name lookup can be steered by whoever answers first.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" udp dport 53 accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

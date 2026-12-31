@@ -1,0 +1,15 @@
+# DNS pinned to one resolver, egress allowlisted, no inbound at all.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    oifname "eth0" tcp dport 443 accept
+    oifname "eth0" udp dport 53 ip daddr 192.168.10.53 accept
+  }
+}

@@ -1,0 +1,14 @@
+# The drop rule can never be reached: the accept above it already covers it.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iifname "eth1" accept
+    iifname "eth1" tcp dport 22 drop
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

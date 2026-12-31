@@ -1,0 +1,15 @@
+# The same intent written so that return traffic and new sessions are separate
+# rules, and the new-session rule names the state it means.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state invalid drop
+    ct state established,related accept
+    iifname "eth0" ip saddr 203.0.113.9 ct state new tcp dport 22 accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

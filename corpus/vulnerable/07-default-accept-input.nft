@@ -1,0 +1,12 @@
+# No policy line, so the chain policy is accept. The rules are decorative.
+table inet filter {
+  chain input {
+    type filter hook input priority 0;
+    ct state established,related accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

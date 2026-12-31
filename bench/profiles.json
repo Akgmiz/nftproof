@@ -1,0 +1,3398 @@
+{
+  "home-router": {
+    "name": "home-router",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1",
+        "br0"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "192.168.1.0/24",
+        "192.168.20.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-nas": {
+    "name": "home-nas",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "192.168.1.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-gaming": {
+    "name": "home-gaming",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-printer": {
+    "name": "home-printer",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-camera": {
+    "name": "home-camera",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": [
+        "10.10.0.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "home-voip": {
+    "name": "home-voip",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-backup": {
+    "name": "home-backup",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-media": {
+    "name": "home-media",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-lab": {
+    "name": "home-lab",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1",
+        "br1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.16.0.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "home-kids": {
+    "name": "home-kids",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "192.168.1.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-web": {
+    "name": "corp-web",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.5.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-dns": {
+    "name": "corp-dns",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "198.51.100.10",
+      "198.51.100.11"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-mail": {
+    "name": "corp-mail",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-vpn": {
+    "name": "corp-vpn",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-bastion": {
+    "name": "corp-bastion",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "10.0.0.0/16"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-db": {
+    "name": "corp-db",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "10.9.0.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "corp-k8s": {
+    "name": "corp-k8s",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "corp-cicd": {
+    "name": "corp-cicd",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "corp-jump": {
+    "name": "corp-jump",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "198.51.100.0/24"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "corp-proxy": {
+    "name": "corp-proxy",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "ot-plc-cell": {
+    "name": "ot-plc-cell",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "ot-scada": {
+    "name": "ot-scada",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "192.168.50.0/28"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "ot-historian": {
+    "name": "ot-historian",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "ot-hmi": {
+    "name": "ot-hmi",
+    "zones": {
+      "wan": [],
+      "lan": [],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "ot-engineering": {
+    "name": "ot-engineering",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "ot-substation": {
+    "name": "ot-substation",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "ot-building": {
+    "name": "ot-building",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "ot-remote": {
+    "name": "ot-remote",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "ot-dmz": {
+    "name": "ot-dmz",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.30.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "ot-gateway-dual": {
+    "name": "ot-gateway-dual",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.0.0/16"
+      ],
+      "ot": [
+        "192.168.50.0/24"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-9"
+    ]
+  },
+  "cloud-web": {
+    "name": "cloud-web",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "172.31.0.2"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "cloud-worker": {
+    "name": "cloud-worker",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "cloud-db": {
+    "name": "cloud-db",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.30.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "cloud-cache": {
+    "name": "cloud-cache",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "cloud-bastion": {
+    "name": "cloud-bastion",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "172.31.0.0/16"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "cloud-edge": {
+    "name": "cloud-edge",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "172.31.0.2"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "cloud-monitor": {
+    "name": "cloud-monitor",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "cloud-backup": {
+    "name": "cloud-backup",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "cloud-jump-ot": {
+    "name": "cloud-jump-ot",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "cloud-api": {
+    "name": "cloud-api",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "172.31.0.0/16"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "172.31.0.2"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-git": {
+    "name": "svc-git",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-registry": {
+    "name": "svc-registry",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-log": {
+    "name": "svc-log",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-metrics": {
+    "name": "svc-metrics",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-auth": {
+    "name": "svc-auth",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-file": {
+    "name": "svc-file",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-print": {
+    "name": "svc-print",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-voip-pbx": {
+    "name": "svc-voip-pbx",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-time": {
+    "name": "svc-time",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-dns-forwarder": {
+    "name": "svc-dns-forwarder",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [
+      "198.51.100.10",
+      "198.51.100.11"
+    ],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-proxy-squid": {
+    "name": "svc-proxy-squid",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-sftp": {
+    "name": "svc-sftp",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-webmail": {
+    "name": "svc-webmail",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-payment": {
+    "name": "svc-payment",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-iot-hub": {
+    "name": "svc-iot-hub",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [
+        "eth2"
+      ],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": [
+        "10.20.0.0/16"
+      ]
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3"
+    ]
+  },
+  "svc-build-agent": {
+    "name": "svc-build-agent",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-storage": {
+    "name": "svc-storage",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-hypervisor": {
+    "name": "svc-hypervisor",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  },
+  "svc-app-server": {
+    "name": "svc-app-server",
+    "zones": {
+      "wan": [
+        "eth0"
+      ],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-3",
+      "INV-4",
+      "INV-5"
+    ]
+  },
+  "svc-legacy": {
+    "name": "svc-legacy",
+    "zones": {
+      "wan": [],
+      "lan": [
+        "eth1"
+      ],
+      "ot": [],
+      "local": [
+        "lo"
+      ]
+    },
+    "cidrs": {
+      "lan": [
+        "10.0.99.0/24"
+      ],
+      "ot": []
+    },
+    "host_addresses": [],
+    "resolvers": [],
+    "admin_cidrs": [],
+    "ot_ports": {
+      "tcp": [
+        502,
+        4840,
+        102,
+        20000,
+        44818
+      ],
+      "udp": [
+        47808,
+        161
+      ]
+    },
+    "egress_ports": {
+      "tcp": [
+        443,
+        80
+      ],
+      "udp": [
+        443,
+        123,
+        53
+      ]
+    },
+    "mgmt_ports": [
+      22
+    ],
+    "ot_allow": [],
+    "unscorable": [
+      "INV-2",
+      "INV-3",
+      "INV-4",
+      "INV-5",
+      "INV-9"
+    ]
+  }
+}

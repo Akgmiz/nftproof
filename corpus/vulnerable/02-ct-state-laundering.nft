@@ -1,0 +1,14 @@
+# One rule intended for return traffic also admits new sessions, and it is the
+# only thing standing between the internet and SSH.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    iifname "eth0" ct state { new, established } tcp dport 22 accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

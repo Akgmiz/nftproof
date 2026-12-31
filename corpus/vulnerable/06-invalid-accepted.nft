@@ -1,0 +1,12 @@
+# Everything that is not new is accepted, which includes invalid.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state != new accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state != new accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

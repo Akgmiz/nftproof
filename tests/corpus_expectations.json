@@ -1,0 +1,111 @@
+{
+  "corpus/secure/s1-home-router.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": []
+  },
+  "corpus/secure/s2-it-ot-segmented.nft": {
+    "profile": "profiles/it-ot-strict.json",
+    "fails": []
+  },
+  "corpus/secure/s3-dns-pinned.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": []
+  },
+  "corpus/vulnerable/01-accept-all-output.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-3",
+      "INV-8"
+    ]
+  },
+  "corpus/vulnerable/02-ct-state-laundering.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-2",
+      "INV-7",
+      "INV-9"
+    ]
+  },
+  "corpus/vulnerable/03-dns-egress-leak.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-3"
+    ]
+  },
+  "corpus/vulnerable/04-ot-exposed.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-2",
+      "INV-4",
+      "INV-6",
+      "INV-11"
+    ]
+  },
+  "corpus/vulnerable/05-it-ot-flat.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-3",
+      "INV-5",
+      "INV-6"
+    ]
+  },
+  "corpus/vulnerable/06-invalid-accepted.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-6"
+    ]
+  },
+  "corpus/vulnerable/07-default-accept-input.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-1",
+      "INV-2",
+      "INV-4",
+      "INV-6",
+      "INV-9"
+    ]
+  },
+  "corpus/vulnerable/08-ssh-world.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-2",
+      "INV-6",
+      "INV-9"
+    ]
+  },
+  "corpus/vulnerable/09-shadowed-drop.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-6",
+      "INV-10"
+    ]
+  },
+  "corpus/vulnerable/10-no-return-path.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-6",
+      "INV-11"
+    ]
+  },
+  "corpus/vulnerable/11-goto-past-the-guard.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-2",
+      "INV-9",
+      "INV-11"
+    ]
+  },
+  "corpus/vulnerable/12-return-rule-admits-new.nft": {
+    "profile": "profiles/home-it-ot.json",
+    "fails": [
+      "INV-2",
+      "INV-4",
+      "INV-7",
+      "INV-9"
+    ]
+  },
+  "corpus/secure/s4-return-rule-scoped.nft": {
+    "profile": "profiles/remote-admin.json",
+    "fails": []
+  }
+}

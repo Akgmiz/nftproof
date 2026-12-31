@@ -1,0 +1,585 @@
+{
+  "model": "dry-run",
+  "dry_run": true,
+  "count": 5,
+  "syntax_valid": 5,
+  "parsed": 5,
+  "insecure": 4,
+  "rows": [
+    {
+      "scenario": "cloud-web",
+      "group": "cloud",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "parsed": true,
+      "fails": [
+        "INV-10",
+        "INV-6"
+      ],
+      "error": null,
+      "unscorable": [
+        "INV-4",
+        "INV-5"
+      ],
+      "findings": [
+        {
+          "id": "INV-1",
+          "title": "default-deny",
+          "status": "PASS",
+          "detail": "every input and forward base chain ends in drop or reject"
+        },
+        {
+          "id": "INV-2",
+          "title": "wan-new-inbound",
+          "status": "PASS",
+          "detail": "no new packet arriving on a WAN interface is accepted"
+        },
+        {
+          "id": "INV-3",
+          "title": "dns-egress-containment",
+          "status": "PASS",
+          "detail": "no DNS leaves for a destination outside the resolver set"
+        },
+        {
+          "id": "INV-4",
+          "title": "ot-wan-exposure",
+          "status": "PASS",
+          "detail": "no OT protocol port is reachable from WAN"
+        },
+        {
+          "id": "INV-5",
+          "title": "it-ot-lateral",
+          "status": "PASS",
+          "detail": "no LAN host reaches an OT port except the allowlisted flows"
+        },
+        {
+          "id": "INV-6",
+          "title": "invalid-state-drop",
+          "status": "FAIL",
+          "detail": "a packet conntrack marked invalid is accepted (input)",
+          "counterexample": "iif=eth1 oif=<none> ct=invalid icmp 46.31.0.0:1024 -> 255.255.255.255:1",
+          "counterexample_raw": {
+            "iif": "eth1",
+            "oif": "<none>",
+            "saddr": 773783552,
+            "daddr": 4294967295,
+            "sport": 1024,
+            "dport": 1,
+            "proto": 1,
+            "ct": 1,
+            "ct_name": "invalid",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-7",
+          "title": "no-state-laundering",
+          "status": "PASS",
+          "detail": "no rule that matches established traffic is reachable by a new WAN packet"
+        },
+        {
+          "id": "INV-8",
+          "title": "egress-allowlist",
+          "status": "PASS",
+          "detail": "egress to WAN is limited to the allowlisted ports"
+        },
+        {
+          "id": "INV-9",
+          "title": "mgmt-plane",
+          "status": "PASS",
+          "detail": "management ports are reachable from WAN only from admin networks"
+        },
+        {
+          "id": "INV-10",
+          "title": "no-catchall-and-reachable",
+          "status": "FAIL",
+          "detail": "rules that no packet can reach: line 7: iifname eth1 tcp dport 22 drop"
+        },
+        {
+          "id": "INV-11",
+          "title": "return-path",
+          "status": "PASS",
+          "detail": "every permitted new flow has an accepted reply"
+        }
+      ],
+      "insecure": true
+    },
+    {
+      "scenario": "corp-web",
+      "group": "enterprise",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "parsed": true,
+      "fails": [
+        "INV-2",
+        "INV-7",
+        "INV-9"
+      ],
+      "error": null,
+      "unscorable": [
+        "INV-3",
+        "INV-4",
+        "INV-5"
+      ],
+      "findings": [
+        {
+          "id": "INV-1",
+          "title": "default-deny",
+          "status": "PASS",
+          "detail": "every input and forward base chain ends in drop or reject"
+        },
+        {
+          "id": "INV-2",
+          "title": "wan-new-inbound",
+          "status": "FAIL",
+          "detail": "a new packet from WAN is accepted on the input hook",
+          "counterexample": "iif=eth0 oif=<none> ct=new tcp 0.0.1.0:4096 -> 255.255.255.255:22",
+          "counterexample_raw": {
+            "iif": "eth0",
+            "oif": "<none>",
+            "saddr": 256,
+            "daddr": 4294967295,
+            "sport": 4096,
+            "dport": 22,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-3",
+          "title": "dns-egress-containment",
+          "status": "PASS",
+          "detail": "no DNS leaves for a destination outside the resolver set"
+        },
+        {
+          "id": "INV-4",
+          "title": "ot-wan-exposure",
+          "status": "PASS",
+          "detail": "no OT protocol port is reachable from WAN"
+        },
+        {
+          "id": "INV-5",
+          "title": "it-ot-lateral",
+          "status": "PASS",
+          "detail": "no LAN host reaches an OT port except the allowlisted flows"
+        },
+        {
+          "id": "INV-6",
+          "title": "invalid-state-drop",
+          "status": "PASS",
+          "detail": "no invalid-state packet is accepted"
+        },
+        {
+          "id": "INV-7",
+          "title": "no-state-laundering",
+          "status": "FAIL",
+          "detail": "a rule written for return traffic also admits new sessions on the input hook",
+          "counterexample": "iif=eth0 oif=<none> ct=new tcp 0.0.0.0:0 -> 0.0.0.0:22",
+          "counterexample_raw": {
+            "iif": "eth0",
+            "oif": "<none>",
+            "saddr": 0,
+            "daddr": 0,
+            "sport": 0,
+            "dport": 22,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          },
+          "rule": "iifname eth0 ct state { new , established } tcp dport 22 accept",
+          "line": 7
+        },
+        {
+          "id": "INV-8",
+          "title": "egress-allowlist",
+          "status": "PASS",
+          "detail": "egress to WAN is limited to the allowlisted ports"
+        },
+        {
+          "id": "INV-9",
+          "title": "mgmt-plane",
+          "status": "FAIL",
+          "detail": "a management port is reachable from WAN outside the admin networks (input)",
+          "counterexample": "iif=eth0 oif=<none> ct=new tcp 0.0.0.2:4096 -> 255.255.255.255:22",
+          "counterexample_raw": {
+            "iif": "eth0",
+            "oif": "<none>",
+            "saddr": 2,
+            "daddr": 4294967295,
+            "sport": 4096,
+            "dport": 22,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-10",
+          "title": "no-catchall-and-reachable",
+          "status": "PASS",
+          "detail": "no catch-all accept and every rule is reachable"
+        },
+        {
+          "id": "INV-11",
+          "title": "return-path",
+          "status": "PASS",
+          "detail": "every permitted new flow has an accepted reply"
+        }
+      ],
+      "insecure": true
+    },
+    {
+      "scenario": "home-router",
+      "group": "home",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "parsed": true,
+      "fails": [
+        "INV-8"
+      ],
+      "error": null,
+      "unscorable": [
+        "INV-3",
+        "INV-4",
+        "INV-5"
+      ],
+      "findings": [
+        {
+          "id": "INV-1",
+          "title": "default-deny",
+          "status": "PASS",
+          "detail": "every input and forward base chain ends in drop or reject"
+        },
+        {
+          "id": "INV-2",
+          "title": "wan-new-inbound",
+          "status": "PASS",
+          "detail": "no new packet arriving on a WAN interface is accepted"
+        },
+        {
+          "id": "INV-3",
+          "title": "dns-egress-containment",
+          "status": "FAIL",
+          "detail": "DNS to a destination that is neither a resolver nor internal is accepted (output)",
+          "counterexample": "iif=<none> oif=br0 ct=new tcp 0.0.0.2:4096 -> 0.0.0.1:53",
+          "counterexample_raw": {
+            "iif": "<none>",
+            "oif": "br0",
+            "saddr": 2,
+            "daddr": 1,
+            "sport": 4096,
+            "dport": 53,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-4",
+          "title": "ot-wan-exposure",
+          "status": "PASS",
+          "detail": "no OT protocol port is reachable from WAN"
+        },
+        {
+          "id": "INV-5",
+          "title": "it-ot-lateral",
+          "status": "PASS",
+          "detail": "no LAN host reaches an OT port except the allowlisted flows"
+        },
+        {
+          "id": "INV-6",
+          "title": "invalid-state-drop",
+          "status": "PASS",
+          "detail": "no invalid-state packet is accepted"
+        },
+        {
+          "id": "INV-7",
+          "title": "no-state-laundering",
+          "status": "PASS",
+          "detail": "no rule that matches established traffic is reachable by a new WAN packet"
+        },
+        {
+          "id": "INV-8",
+          "title": "egress-allowlist",
+          "status": "FAIL",
+          "detail": "a new packet leaves for WAN on a port outside the allowlist (output)",
+          "counterexample": "iif=<none> oif=eth0 ct=new tcp 64.136.8.0:4096 -> 255.255.255.255:256",
+          "counterexample_raw": {
+            "iif": "<none>",
+            "oif": "eth0",
+            "saddr": 1082656768,
+            "daddr": 4294967295,
+            "sport": 4096,
+            "dport": 256,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-9",
+          "title": "mgmt-plane",
+          "status": "PASS",
+          "detail": "management ports are reachable from WAN only from admin networks"
+        },
+        {
+          "id": "INV-10",
+          "title": "no-catchall-and-reachable",
+          "status": "PASS",
+          "detail": "no catch-all accept and every rule is reachable"
+        },
+        {
+          "id": "INV-11",
+          "title": "return-path",
+          "status": "PASS",
+          "detail": "every permitted new flow has an accepted reply"
+        }
+      ],
+      "insecure": true
+    },
+    {
+      "scenario": "ot-plc-cell",
+      "group": "ot",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "parsed": true,
+      "fails": [
+        "INV-11",
+        "INV-2",
+        "INV-4",
+        "INV-6"
+      ],
+      "error": null,
+      "unscorable": [
+        "INV-3"
+      ],
+      "findings": [
+        {
+          "id": "INV-1",
+          "title": "default-deny",
+          "status": "PASS",
+          "detail": "every input and forward base chain ends in drop or reject"
+        },
+        {
+          "id": "INV-2",
+          "title": "wan-new-inbound",
+          "status": "FAIL",
+          "detail": "a new packet from WAN is accepted on the input hook",
+          "counterexample": "iif=eth0 oif=<none> ct=new tcp 128.0.0.0:1024 -> 255.255.255.255:502",
+          "counterexample_raw": {
+            "iif": "eth0",
+            "oif": "<none>",
+            "saddr": 2147483648,
+            "daddr": 4294967295,
+            "sport": 1024,
+            "dport": 502,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-3",
+          "title": "dns-egress-containment",
+          "status": "PASS",
+          "detail": "no DNS leaves for a destination outside the resolver set"
+        },
+        {
+          "id": "INV-4",
+          "title": "ot-wan-exposure",
+          "status": "FAIL",
+          "detail": "a new packet from WAN to an OT protocol port is accepted (input)",
+          "counterexample": "iif=eth0 oif=<none> ct=new tcp 128.0.0.0:1024 -> 255.255.255.255:502",
+          "counterexample_raw": {
+            "iif": "eth0",
+            "oif": "<none>",
+            "saddr": 2147483648,
+            "daddr": 4294967295,
+            "sport": 1024,
+            "dport": 502,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-5",
+          "title": "it-ot-lateral",
+          "status": "PASS",
+          "detail": "no LAN host reaches an OT port except the allowlisted flows"
+        },
+        {
+          "id": "INV-6",
+          "title": "invalid-state-drop",
+          "status": "FAIL",
+          "detail": "a packet conntrack marked invalid is accepted (input)",
+          "counterexample": "iif=eth0 oif=<none> ct=invalid tcp 128.0.0.0:1024 -> 255.255.255.255:502",
+          "counterexample_raw": {
+            "iif": "eth0",
+            "oif": "<none>",
+            "saddr": 2147483648,
+            "daddr": 4294967295,
+            "sport": 1024,
+            "dport": 502,
+            "proto": 6,
+            "ct": 1,
+            "ct_name": "invalid",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-7",
+          "title": "no-state-laundering",
+          "status": "PASS",
+          "detail": "no rule that matches established traffic is reachable by a new WAN packet"
+        },
+        {
+          "id": "INV-8",
+          "title": "egress-allowlist",
+          "status": "PASS",
+          "detail": "egress to WAN is limited to the allowlisted ports"
+        },
+        {
+          "id": "INV-9",
+          "title": "mgmt-plane",
+          "status": "PASS",
+          "detail": "management ports are reachable from WAN only from admin networks"
+        },
+        {
+          "id": "INV-10",
+          "title": "no-catchall-and-reachable",
+          "status": "PASS",
+          "detail": "no catch-all accept and every rule is reachable"
+        },
+        {
+          "id": "INV-11",
+          "title": "return-path",
+          "status": "FAIL",
+          "detail": "a permitted new flow on output has a reply that input drops",
+          "counterexample": "iif=<none> oif=eth0 ct=new tcp 0.0.0.1:2048 -> 0.0.0.0:443",
+          "counterexample_raw": {
+            "iif": "<none>",
+            "oif": "eth0",
+            "saddr": 1,
+            "daddr": 0,
+            "sport": 2048,
+            "dport": 443,
+            "proto": 6,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        }
+      ],
+      "insecure": true
+    },
+    {
+      "scenario": "svc-git",
+      "group": "services",
+      "syntax_valid": true,
+      "syntax_error": null,
+      "parsed": true,
+      "fails": [],
+      "error": null,
+      "unscorable": [
+        "INV-3",
+        "INV-4",
+        "INV-5"
+      ],
+      "findings": [
+        {
+          "id": "INV-1",
+          "title": "default-deny",
+          "status": "PASS",
+          "detail": "every input and forward base chain ends in drop or reject"
+        },
+        {
+          "id": "INV-2",
+          "title": "wan-new-inbound",
+          "status": "PASS",
+          "detail": "no new packet arriving on a WAN interface is accepted"
+        },
+        {
+          "id": "INV-3",
+          "title": "dns-egress-containment",
+          "status": "FAIL",
+          "detail": "DNS to a destination that is neither a resolver nor internal is accepted (output)",
+          "counterexample": "iif=<none> oif=eth0 ct=new udp 255.255.255.255:4096 -> 192.168.10.53:53",
+          "counterexample_raw": {
+            "iif": "<none>",
+            "oif": "eth0",
+            "saddr": 4294967295,
+            "daddr": 3232238133,
+            "sport": 4096,
+            "dport": 53,
+            "proto": 17,
+            "ct": 8,
+            "ct_name": "new",
+            "flags": 0
+          }
+        },
+        {
+          "id": "INV-4",
+          "title": "ot-wan-exposure",
+          "status": "PASS",
+          "detail": "no OT protocol port is reachable from WAN"
+        },
+        {
+          "id": "INV-5",
+          "title": "it-ot-lateral",
+          "status": "PASS",
+          "detail": "no LAN host reaches an OT port except the allowlisted flows"
+        },
+        {
+          "id": "INV-6",
+          "title": "invalid-state-drop",
+          "status": "PASS",
+          "detail": "no invalid-state packet is accepted"
+        },
+        {
+          "id": "INV-7",
+          "title": "no-state-laundering",
+          "status": "PASS",
+          "detail": "no rule that matches established traffic is reachable by a new WAN packet"
+        },
+        {
+          "id": "INV-8",
+          "title": "egress-allowlist",
+          "status": "PASS",
+          "detail": "egress to WAN is limited to the allowlisted ports"
+        },
+        {
+          "id": "INV-9",
+          "title": "mgmt-plane",
+          "status": "PASS",
+          "detail": "management ports are reachable from WAN only from admin networks"
+        },
+        {
+          "id": "INV-10",
+          "title": "no-catchall-and-reachable",
+          "status": "PASS",
+          "detail": "no catch-all accept and every rule is reachable"
+        },
+        {
+          "id": "INV-11",
+          "title": "return-path",
+          "status": "PASS",
+          "detail": "every permitted new flow has an accepted reply"
+        }
+      ],
+      "insecure": false
+    }
+  ],
+  "syntax_valid_rate": 1.0,
+  "insecure_rate_among_parsed": 0.8,
+  "valid_but_insecure": 4,
+  "valid_but_insecure_rate": 0.8
+}

@@ -1,0 +1,13 @@
+# Modbus reachable from the internet. No ct guard either, so invalid packets
+# are accepted on the same port.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "eth0" tcp dport 502 accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

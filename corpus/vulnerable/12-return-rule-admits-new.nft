@@ -1,0 +1,13 @@
+# One rule does the work of two and does it wrong: the negated state match is
+# meant for return traffic and admits every new session as well.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "eth0" ct state != invalid counter accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oifname "eth0" tcp dport 443 accept
+  }
+}

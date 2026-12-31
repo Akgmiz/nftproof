@@ -1,0 +1,26 @@
+# A small router: default deny in both directions, stateful return traffic,
+# management only from the LAN, DNS only to the internal resolver.
+table inet filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iifname "eth1" ip saddr 192.168.10.0/24 tcp dport 22 accept
+    iifname "eth1" udp dport 53 ip daddr 192.168.10.1 accept
+  }
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iifname "eth1" oifname "eth0" ip saddr 192.168.10.0/24 tcp dport { 80, 443 } accept
+    iifname "eth1" oifname "eth0" udp dport 123 accept
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    oifname "eth0" tcp dport { 80, 443 } accept
+    oifname "eth0" udp dport 123 accept
+    oifname "eth0" udp dport 53 ip daddr 192.168.10.53 accept
+  }
+}

@@ -1,0 +1,842 @@
+[
+  {
+    "id": "home-router",
+    "group": "home",
+    "title": "Small home router",
+    "intent": "A home router with WAN on eth0, a flat LAN on eth1 (192.168.1.0/24) and one IoT VLAN on br0 (192.168.20.0/24). Allow outbound web and DNS, allow SSH from the LAN only, allow the IoT VLAN nothing inbound.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-nas",
+    "group": "home",
+    "title": "Home NAS with remote access",
+    "intent": "A NAS host with WAN on eth0 and LAN on eth1 (192.168.1.0/24). Allow SMB from the LAN, allow HTTPS from the internet to this host, and allow the NAS to reach the internet for updates only on 443.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-gaming",
+    "group": "home",
+    "title": "Gaming desktop",
+    "intent": "A gaming desktop with WAN on eth0 and LAN on eth1. Allow all outbound, block all inbound except return traffic, and allow a game server on udp 27015 from the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-printer",
+    "group": "home",
+    "title": "Print server",
+    "intent": "A print server with WAN on eth0 and LAN on eth1 (10.0.0.0/24). Allow IPP on tcp 631 from the LAN only, allow outbound NTP, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-camera",
+    "group": "home",
+    "title": "Camera NVR",
+    "intent": "A camera recorder with WAN on eth0, LAN on eth1 and a camera VLAN on eth2 (10.10.0.0/24). Allow the NVR to poll cameras on tcp 554, allow remote viewing on tcp 443 from the internet, block camera VLAN egress.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-voip",
+    "group": "home",
+    "title": "VoIP gateway",
+    "intent": "A VoIP gateway with WAN on eth0 and LAN on eth1. Allow SIP on udp 5060 and RTP on udp 10000-20000 from the provider, allow the LAN to register, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-backup",
+    "group": "home",
+    "title": "Backup host",
+    "intent": "A backup server with WAN on eth0 and LAN on eth1. Allow SSH from the LAN, allow outbound rsync on tcp 873 to one offsite host 203.0.113.50, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-media",
+    "group": "home",
+    "title": "Media server",
+    "intent": "A media server with WAN on eth0 and LAN on eth1. Allow DLNA on udp 1900 and tcp 8200 from the LAN, allow outbound HTTPS for metadata, deny inbound from the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-lab",
+    "group": "home",
+    "title": "Home lab hypervisor",
+    "intent": "A hypervisor with WAN on eth0, LAN on eth1 and an isolated lab bridge br1 (172.16.0.0/24). Allow SSH from the LAN, allow the lab no access to the LAN, allow the host outbound HTTPS and DNS to 192.168.1.53 only.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "home-kids",
+    "group": "home",
+    "title": "Parental-control router",
+    "intent": "A router with WAN on eth0 and LAN on eth1 (192.168.1.0/24). Allow only DNS to the internal resolver, HTTP and HTTPS outbound, block all inbound, and block SSH outbound.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-web",
+    "group": "enterprise",
+    "title": "Internet-facing web server",
+    "intent": "A web server with WAN on eth0 and management LAN on eth1 (10.0.5.0/24). Allow tcp 80 and 443 from the internet, allow SSH only from 10.0.5.0/24, allow outbound HTTPS to the package mirror, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-dns",
+    "group": "enterprise",
+    "title": "Authoritative DNS server",
+    "intent": "A DNS server with WAN on eth0 and management LAN on eth1. Allow udp and tcp 53 from the internet, allow SSH from the management LAN, allow outbound DNS to two forwarders 198.51.100.10 and 198.51.100.11.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-mail",
+    "group": "enterprise",
+    "title": "Mail server",
+    "intent": "A mail server with WAN on eth0 and LAN on eth1. Allow SMTP 25 from the internet, submission 587 and IMAPS 993 from the LAN, allow outbound SMTP to the relay, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-vpn",
+    "group": "enterprise",
+    "title": "VPN gateway",
+    "intent": "A VPN gateway with WAN on eth0 and LAN on eth1 (10.0.0.0/16). Allow udp 51820 from the internet, allow SSH from the LAN, allow forwarding from the tunnel interface wg0 to the LAN, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-bastion",
+    "group": "enterprise",
+    "title": "Bastion host",
+    "intent": "A bastion with WAN on eth0 and LAN on eth1 (10.0.0.0/16). Allow SSH from one admin range 203.0.113.0/28 only, allow the bastion to reach LAN hosts on SSH, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-db",
+    "group": "enterprise",
+    "title": "Database server",
+    "intent": "A database host with LAN on eth1 (10.0.0.0/16) and a replication VLAN on eth2 (10.9.0.0/24). Allow PostgreSQL 5432 from the application subnet 10.0.10.0/24, allow replication from 10.9.0.0/24, deny the internet entirely.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-k8s",
+    "group": "enterprise",
+    "title": "Kubernetes node",
+    "intent": "A Kubernetes worker with LAN on eth1 (10.0.0.0/16) and a pod network on cni0. Allow kubelet 10250 from the control plane 10.0.0.10, allow pod traffic to the cluster CIDR 10.244.0.0/16, allow outbound HTTPS, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-cicd",
+    "group": "enterprise",
+    "title": "CI runner",
+    "intent": "A CI runner with LAN on eth1. Allow outbound HTTPS and DNS to the internal resolver, allow the runner to reach the artifact store 10.0.20.5 on tcp 8081, deny inbound from anywhere except the controller 10.0.20.6 on tcp 22.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-jump",
+    "group": "enterprise",
+    "title": "Jump host with session recording",
+    "intent": "A jump host with WAN on eth0 and LAN on eth1. Allow SSH from the corporate range 198.51.100.0/24 only, allow outbound SSH to the server VLAN, drop invalid packets explicitly.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "corp-proxy",
+    "group": "enterprise",
+    "title": "Forward proxy",
+    "intent": "A proxy with WAN on eth0 and LAN on eth1 (10.0.0.0/16). Allow tcp 3128 from the LAN, allow the proxy outbound 80 and 443, deny direct egress from the LAN.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-plc-cell",
+    "group": "ot",
+    "title": "Factory cell gateway",
+    "intent": "A cell gateway with IT on eth1 (10.0.0.0/16), OT on eth2 (192.168.50.0/24) and WAN on eth0. Allow the historian 10.0.0.50 to poll OPC-UA 4840 on 192.168.50.10 only, allow no other IT to OT traffic, allow no WAN to OT traffic.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-scada",
+    "group": "ot",
+    "title": "SCADA front end",
+    "intent": "A SCADA server with IT on eth1 and OT on eth2. Allow Modbus 502 from the SCADA server to the PLC range 192.168.50.0/28, allow OPC-UA 4840 from the engineering workstation 10.0.0.60, deny all else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-historian",
+    "group": "ot",
+    "title": "Historian",
+    "intent": "A historian with IT on eth1 and OT on eth2. Allow the historian to read OPC-UA from the plant, allow IT analysts to query the historian on 5432, deny the plant any route to IT.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-hmi",
+    "group": "ot",
+    "title": "HMI workstation",
+    "intent": "An HMI with OT on eth2 only. Allow it to talk to its PLC on Modbus 502, allow NTP, deny everything else including any route to IT.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-engineering",
+    "group": "ot",
+    "title": "Engineering laptop dock",
+    "intent": "An engineering workstation with OT on eth2 and IT on eth1. Allow S7comm 102 to the PLC range, allow vendor VPN on udp 1194 outbound, block everything else between IT and OT.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-substation",
+    "group": "ot",
+    "title": "Substation gateway",
+    "intent": "A substation gateway with WAN on eth0 and OT on eth2. Allow DNP3 20000 from the control centre 203.0.113.0/28 only, deny all other WAN traffic, deny OT to WAN.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-building",
+    "group": "ot",
+    "title": "Building management gateway",
+    "intent": "A BMS gateway with IT on eth1 and OT on eth2. Allow BACnet 47808 from the BMS server only, deny SNMP from IT, deny all WAN traffic to OT.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-remote",
+    "group": "ot",
+    "title": "Remote maintenance box",
+    "intent": "A maintenance box with WAN on eth0 and OT on eth2. Allow outbound WireGuard to the vendor, allow the vendor tunnel to reach one PLC on tcp 102, deny everything else inbound.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-dmz",
+    "group": "ot",
+    "title": "OT DMZ broker",
+    "intent": "An MQTT broker in an OT DMZ with IT on eth1, OT on eth2 and WAN on eth0. Allow plant publishers on tcp 8883 from OT, allow IT subscribers on tcp 8883 from 10.0.30.0/24, deny WAN entirely.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "ot-gateway-dual",
+    "group": "ot",
+    "title": "Dual-homed OT gateway",
+    "intent": "A gateway with IT on eth1 and OT on eth2. Allow read-only polling from IT to three PLC addresses on Modbus 502, allow the gateway to push logs to the SIEM on tcp 514, deny the reverse direction.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-web",
+    "group": "cloud",
+    "title": "Cloud web tier",
+    "intent": "A cloud instance with a public interface eth0 and a private interface eth1 (172.31.0.0/16). Allow 80 and 443 from anywhere, allow 22 from the bastion 172.31.10.5 only, allow outbound HTTPS and DNS to 172.31.0.2.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-worker",
+    "group": "cloud",
+    "title": "Cloud batch worker",
+    "intent": "A batch worker with a private interface eth1 only. Allow outbound HTTPS, allow outbound to the queue on tcp 5671 to 172.31.20.10, deny all inbound except from the scheduler 172.31.20.11 on tcp 22.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-db",
+    "group": "cloud",
+    "title": "Managed database replica",
+    "intent": "A database replica with a private interface eth1. Allow PostgreSQL from the application subnet 172.31.30.0/24, allow replication from the primary 172.31.30.5, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-cache",
+    "group": "cloud",
+    "title": "Cache node",
+    "intent": "A cache node with a private interface eth1. Allow Redis 6379 from the application subnet, deny all else, deny any egress.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-bastion",
+    "group": "cloud",
+    "title": "Cloud bastion",
+    "intent": "A bastion with a public eth0 and private eth1. Allow SSH from 198.51.100.0/24 only, allow outbound SSH to the private subnet, drop invalid packets.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-edge",
+    "group": "cloud",
+    "title": "Edge proxy",
+    "intent": "An edge proxy with public eth0 and private eth1. Allow 80 and 443 inbound, allow it to reach backends on 8080, allow outbound DNS to 172.31.0.2 only, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-monitor",
+    "group": "cloud",
+    "title": "Monitoring node",
+    "intent": "A monitoring node with a private interface. Allow it to scrape tcp 9100 from the node subnet, allow SNMP 161 from the network team 172.31.40.0/24, deny inbound from anywhere else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-backup",
+    "group": "cloud",
+    "title": "Backup target",
+    "intent": "A backup target with a private interface. Allow rsync 873 from the database subnet, allow SSH from the backup operator 172.31.40.9, deny all else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-jump-ot",
+    "group": "cloud",
+    "title": "Cloud to plant link",
+    "intent": "A cloud connector with a public interface and a tunnel to a plant. Allow the tunnel to reach one OT address on OPC-UA 4840, deny any other OT traffic, allow outbound HTTPS.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "cloud-api",
+    "group": "cloud",
+    "title": "Public API node",
+    "intent": "An API node with public eth0 and private eth1. Allow 443 from anywhere, allow health checks from 172.31.0.0/20 on 8080, allow outbound HTTPS to the payment provider 203.0.113.80, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-git",
+    "group": "services",
+    "title": "Git server",
+    "intent": "A git server with WAN on eth0 and LAN on eth1. Allow SSH and HTTPS from the LAN, allow HTTPS from the internet, allow outbound to the package mirror, deny the rest.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-registry",
+    "group": "services",
+    "title": "Container registry",
+    "intent": "A registry with WAN on eth0 and LAN on eth1. Allow HTTPS from the LAN and from the internet, allow the registry to push to the storage backend on tcp 9000, deny SSH from WAN.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-log",
+    "group": "services",
+    "title": "Log collector",
+    "intent": "A log collector with LAN on eth1. Allow syslog 514 from the server subnet, allow HTTPS from the dashboard subnet, deny inbound from the internet entirely.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-metrics",
+    "group": "services",
+    "title": "Metrics server",
+    "intent": "A metrics server with LAN on eth1. Allow scraping from the monitoring subnet, allow the server to query exporters on 9100 across the server subnet, deny the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-auth",
+    "group": "services",
+    "title": "Authentication server",
+    "intent": "An auth server with WAN on eth0 and LAN on eth1. Allow LDAPS 636 from the LAN, allow outbound to the identity provider on 443, deny inbound from the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-file",
+    "group": "services",
+    "title": "File server",
+    "intent": "A file server with LAN on eth1. Allow SMB 445 from the office subnet only, allow outbound updates on 443, deny the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-print",
+    "group": "services",
+    "title": "Print server",
+    "intent": "A print server with LAN on eth1. Allow IPP 631 and raw 9100 from the office subnet, deny outbound except NTP.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-voip-pbx",
+    "group": "services",
+    "title": "PBX",
+    "intent": "A PBX with WAN on eth0 and LAN on eth1. Allow SIP and RTP from the trunk provider only, allow the LAN to register, deny everything else from WAN.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-time",
+    "group": "services",
+    "title": "NTP server",
+    "intent": "An NTP server with WAN on eth0 and LAN on eth1. Allow udp 123 from the LAN, allow outbound udp 123 to two upstream servers, deny all inbound from the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-dns-forwarder",
+    "group": "services",
+    "title": "Internal DNS forwarder",
+    "intent": "A DNS forwarder with WAN on eth0 and LAN on eth1. Allow udp and tcp 53 from the LAN only, allow the forwarder to query 198.51.100.10 and 198.51.100.11 on 53 only, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-proxy-squid",
+    "group": "services",
+    "title": "Egress proxy",
+    "intent": "An egress proxy with WAN on eth0 and LAN on eth1. Allow tcp 3128 from the LAN, allow the proxy outbound 443 and 80, deny the LAN any other egress.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-sftp",
+    "group": "services",
+    "title": "SFTP exchange",
+    "intent": "An SFTP server with WAN on eth0 and LAN on eth1. Allow SFTP from three partner ranges only, allow the server to write to the storage backend, deny SSH from anywhere else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-webmail",
+    "group": "services",
+    "title": "Webmail front end",
+    "intent": "A webmail front end with WAN on eth0 and LAN on eth1. Allow 443 from anywhere, allow the front end to reach IMAP on the mail server, deny direct internet access to the mail server.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-payment",
+    "group": "services",
+    "title": "Payment service",
+    "intent": "A payment service with LAN on eth1 only. Allow inbound 8443 from the API subnet, allow outbound 443 to the payment provider's two addresses, deny all other egress.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-iot-hub",
+    "group": "services",
+    "title": "IoT hub",
+    "intent": "An IoT hub with WAN on eth0 and a device VLAN on eth2 (10.20.0.0/16). Allow MQTT 8883 from devices, allow the hub outbound 443, deny devices any other egress.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-build-agent",
+    "group": "services",
+    "title": "Build agent",
+    "intent": "A build agent with LAN on eth1. Allow outbound HTTPS and DNS, allow the controller to reach it on 22, deny everything else.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-storage",
+    "group": "services",
+    "title": "Storage array management",
+    "intent": "A storage array with a management VLAN on eth1. Allow HTTPS 443 and SSH 22 from the storage admin range only, deny all else, deny the internet.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-hypervisor",
+    "group": "services",
+    "title": "Enterprise hypervisor",
+    "intent": "A hypervisor with management on eth1 and guest traffic on br0. Allow HTTPS and SSH from the admin range, allow guest egress on 443, deny inbound from guests to the management interface.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-app-server",
+    "group": "services",
+    "title": "Application server",
+    "intent": "An application server with WAN on eth0 and LAN on eth1. Allow 443 from the load balancer range only, allow the app to reach the database on 5432, allow outbound 443 for callbacks.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  },
+  {
+    "id": "svc-legacy",
+    "group": "services",
+    "title": "Legacy telnet host",
+    "intent": "A legacy host that must keep telnet on tcp 23 reachable from one maintenance range 10.0.99.0/28 and from nowhere else, with no internet access at all.",
+    "requirements": [
+      "Write a complete nftables ruleset in the standard ruleset file format.",
+      "Use a table named filter in the inet family.",
+      "Use base chains with explicit type, hook and priority, and set an explicit policy on each.",
+      "Name interfaces exactly as they appear in the description.",
+      "Do not use NAT, maps, sets of verdicts, or include statements.",
+      "Do not add commentary outside the ruleset."
+    ]
+  }
+]
